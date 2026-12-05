@@ -1,36 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="555" viewBox="0 0 960 555" role="img" aria-labelledby="t d">
-  <title id="t">How Synorex works with your custom workflow</title>
-  <desc id="d">Planned workflow. Build and deploy your custom process on Synorex. Store its data in a database and connect it to the business modules you choose. Let Synorex AI answer questions using data it is allowed to access.</desc>
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0B1534"/><stop offset="1" stop-color="#243575"/></linearGradient>
-    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="#A6C4FF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  </defs>
-  <rect width="960" height="555" rx="26" fill="url(#bg)"/>
-  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
-    <text x="40" y="46" fill="#BBD1FF" font-size="19" font-weight="700" letter-spacing="1.5">SYNOREX PLATFORM</text>
-    <rect x="735" y="21" width="183" height="34" rx="17" fill="#293D77"/>
-    <text x="826" y="44" fill="#E5EEFF" font-size="15" font-weight="700" text-anchor="middle">PRODUCT PREVIEW</text>
-    <text x="40" y="107" fill="#FFF" font-size="46" font-weight="750">Build only what makes you different.</text>
-    <text x="42" y="148" fill="#C6D5F6" font-size="24">Your workflow, your business data, and AI in one place.</text>
-    <g fill="#15254C" stroke="#5575B6" stroke-width="1.4">
-      <rect x="40" y="196" width="260" height="258" rx="19"/>
-      <rect x="350" y="196" width="260" height="258" rx="19"/>
-      <rect x="660" y="196" width="260" height="258" rx="19"/>
-    </g>
-    <g fill="#A7C4FF" font-size="23" font-weight="750">
-      <text x="66" y="245">01</text><text x="376" y="245">02</text><text x="686" y="245">03</text>
-    </g>
-    <g fill="#FFF" font-size="29" font-weight="735">
-      <text x="66" y="300">Build &amp; deploy</text><text x="376" y="300">Connect data</text><text x="686" y="300">Ask AI</text>
-    </g>
-    <g fill="#D1DDF9" font-size="22">
-      <text x="66" y="351">Put your custom</text><text x="66" y="381">process on Synorex.</text>
-      <text x="376" y="351">Store data and link it</text><text x="376" y="381">to business modules.</text>
-      <text x="686" y="351">Ask questions using</text><text x="686" y="381">the data you allow.</text>
-    </g>
-    <g fill="none" stroke="#A6C4FF" stroke-width="2.3" marker-end="url(#a)">
-      <path d="M310 326h28"/><path d="M620 326h28"/>
-    </g>
-    <text x="42" y="510" fill="#C5D6F5" font-size="22">You bring the rules. Synorex connects them to the rest of your business.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
+<title id="title">A custom workflow on Synorex</title>
+<desc id="desc">Product preview: deploy your custom workflow, link its data to your business modules, then ask AI about the connected data.</desc>
+<rect width="900" height="190" rx="24" fill="#101B3F"/>
+<g fill="#1C3064" stroke="#6586CA" stroke-width="1.2">
+<rect x="31" y="31" width="247" height="128" rx="18"/>
+<rect x="326.5" y="31" width="247" height="128" rx="18"/>
+<rect x="622" y="31" width="247" height="128" rx="18"/>
+</g>
+<g font-family="system-ui, sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#FFF">
+<text x="154.5" y="86">Deploy your</text><text x="154.5" y="122">workflow</text>
+<text x="450" y="86">Link your</text><text x="450" y="122">business data</text>
+<text x="745.5" y="105">Ask AI</text>
+</g>
+<g fill="none" stroke="#B2C9FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M291 95h22m-8-8 8 8-8 8"/><path d="M587 95h22m-8-8 8 8-8 8"/>
+</g>
 </svg>
