@@ -2,13 +2,13 @@
 
 **Run your business on Synorex. Build the workflows that make it yours.**
 
-![Planned Synorex architecture: MCP, CLI and SDK/API connect to one platform. A business event triggers a hosted extension, which writes the result back through the API.](./assets/synorex-extension-architecture.svg)
+![Planned Synorex workflow: deploy your process, connect its data to business modules, and ask AI about the data you allow.](./assets/synorex-extension-architecture.svg)
 
-Synorex is an enterprise operating platform. Use the platform for day-to-day operations, and build extensions for the workflows that make your business different. The goal is to keep business records and standard processes in Synorex while giving your team room to write and deploy its own logic.
+Synorex is an enterprise operating platform. Use the platform for day-to-day operations, and build custom workflows for the parts that make your business different. The goal is to keep business records and standard processes in Synorex while giving your team room to write and deploy its own logic.
 
-Synorex MCP is the planned AI entry point to that platform. It is designed to let an authorized assistant discover selected Synorex tools, work with your workspace, and help you build or operate extensions in plain language.
+Synorex MCP is the planned AI entry point to that platform. It is designed to let an authorized assistant discover selected Synorex tools, work with your workspace, and help you build or operate custom workflows in plain language.
 
-> **Product preview.** This page describes the planned experience. This repository does not yet ship an MCP server, a public endpoint, or a deployable extension runtime. The examples below are illustrative.
+> **Product preview.** This page describes the planned experience. This repository does not yet ship an MCP server, a public endpoint, or Synorex hosting tools. The examples and Synorex platform capabilities described here are planned, not available through this repository today.
 
 [What you could build](#what-you-could-build) · [Why deploy on Synorex?](#why-deploy-on-synorex) · [How the tools fit together](#how-the-tools-fit-together) · [Roadmap](#roadmap)
 
@@ -39,22 +39,29 @@ This is the first experience we want to prove: find the right project, read its 
 
 ## Why deploy on Synorex?
 
-**If your code starts with a Synorex event and ends by updating a Synorex record, deploy it where that workflow already lives.**
+**Other hosts run your code. Synorex is designed to connect your code to the business it serves.**
 
-General-purpose hosting gives you a place to run software. The planned Synorex extension runtime is for software that needs to participate in your business operations. The goal is to connect a deployment to the workspace, permissions, events, and records it already depends on, so you spend less time wiring those pieces together.
+1. **Build and deploy your process.** Write only the logic that makes your workflow different, such as how your company approves orders or routes enquiries.
+2. **Store and link your data.** Keep workflow records in a database on Synorex, then map fields to the business modules you choose. For example, link a custom approval record to an existing sales order, so the team can see the status in Sales.
+3. **Put that data to work with AI.** Make selected records from a connected module available to Synorex AI, subject to the user's permissions. Ask questions such as “Which orders are still waiting for approval?” without exporting a spreadsheet or building a separate AI interface.
 
-**Example:** An order triggers your custom approval rule. The extension evaluates it, writes the decision back to Synorex, and records the outcome. If the rule fails, the goal is to trace the run from the order that triggered it to the deployed version that handled it. Your team still works from the order, not from the hosting dashboard.
+You focus on **your workflow**. The platform is designed to provide the database, module connections, and AI access around it.
 
-| What matters | Synorex-hosted extension (planned) | External hosting with Synorex API access |
-| --- | --- | --- |
-| **Business events** | Attach a workflow to supported Synorex events in its workspace. | Connect a supported webhook or poll the API, and manage delivery and retries in your own stack. |
-| **Workspace permissions** | Design for workspace-scoped access and permissioned API write-back. | Configure and manage Synorex API credentials and permissions for your own service. |
-| **Business records** | Keep Synorex as the system of record and write decisions back where staff already work. | You can keep the same system of record, but own the integration and any data synchronization you add. |
-| **Troubleshooting** | Aim to link a business event, extension version, run, and outcome so a team can trace what happened. | Use your hosting provider’s logs and add the correlation between those logs and Synorex records. |
-| **Runtime flexibility** | Best fit for workflows that can run within the supported Synorex runtime and limits. | More control over languages, infrastructure, regions, and long-running or standalone workloads. |
-| **Best fit** | Approvals, routing, checks, and other rules tied closely to a Synorex workflow. | Independent products, specialized workloads, or integrations that already have a home in your stack. |
+### Compare platforms
 
-You do not have to pick one home for everything. Keep an existing website or application where it is, integrate it through supported Synorex APIs, and host only the workflows that benefit from running close to Synorex. The hosted experience described here is a roadmap, not a hosting availability or performance claim.
+**✓** Offered by the platform or through a documented integration. **✗** Not built in for the specific Synorex use case; you can still build the connection yourself using APIs. A checkmark does not mean the service is included in every plan. **All Synorex checkmarks describe the roadmap, not live availability.**
+
+| Capability | Synorex (planned) | DigitalOcean | Vercel | Render |
+| --- | :---: | :---: | :---: | :---: |
+| Deploy your own code | ✓ | ✓ | ✓ | ✓ |
+| Connect a managed database | ✓ | ✓ | ✓ Marketplace | ✓ |
+| Link your workflow fields to Synorex business modules within the same platform | ✓ | ✗ | ✗ | ✗ |
+| Automatically use supported Synorex business events in your workflow | ✓ | ✗ | ✗ | ✗ |
+| Let Synorex AI use permitted data from your connected business modules | ✓ | ✗ | ✗ | ✗ |
+
+**The difference is the business connection, not basic hosting.** DigitalOcean, Vercel, and Render are good options for hosting applications. The final three rows are about native integration with Synorex specifically, not whether those providers offer databases, automation, or AI. Keep a standalone website or app on the host that suits it. Use Synorex for the workflows you want connected to your existing records, modules, and AI.
+
+Provider references: [DigitalOcean App Platform and databases](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/) · [Vercel deployments](https://vercel.com/docs/deployments) and [Postgres integrations](https://vercel.com/docs/postgres) · [Render web services](https://render.com/docs/web-services) and [Postgres](https://render.com/docs/postgresql).
 
 ## How the tools fit together
 
@@ -76,8 +83,8 @@ The goal is for people, scripts, and assistants to use only the data and actions
 ## Roadmap
 
 1. **Connect and inspect.** Verify workspace authorization and deliver a small set of read-only tools for finding projects and checking deployment or run status.
-2. **Prove one extension end to end.** Start with one Synorex event, one custom rule, and one authorized API write-back in staging.
-3. **Make it repeatable.** Document the SDK integration, add CLI support for the verified workflow, and introduce permissioned deployment and troubleshooting tools.
+2. **Prove one workflow end to end.** Start with an order, a custom approval rule, and a linked data record in a test workspace.
+3. **Connect modules and AI.** Show how a permitted user can ask AI about the linked records, then document deployment and integration through the CLI and SDK.
 
 This README is the developer starting point. Connection instructions, supported clients, runnable examples, and release notes will be added here as they become available.
 
