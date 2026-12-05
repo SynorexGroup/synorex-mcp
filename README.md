@@ -49,18 +49,20 @@ You focus on **your workflow**. The platform is designed to provide the database
 
 ### Compare deployment platforms
 
-Different platforms fit different applications. Here's how they compare on what they host, where the data lives, and what your team builds.
+| Benefit | Synorex (planned) | DigitalOcean | Vercel | Render |
+| --- | :---: | :---: | :---: | :---: |
+| Deploy your own code | ✓ | ✓ | ✓ | ✓ |
+| Use a managed database without maintaining database servers | ✓ | ✓ | ✓ (Marketplace) | ✓ |
+| Start with built-in business modules, such as Sales and Purchasing | ✓ | ✗ | ✗ | ✗ |
+| Start custom workflows from built-in business events, such as a new order | ✓ | ✗ | ✗ | ✗ |
+| Map custom records to fields in existing business modules | ✓ | ✗ | ✗ | ✗ |
+| Ask built-in AI about connected business records, within user permissions | ✓ | ✗ | ✗ | ✗ |
 
-| Platform | What you can deploy | Database options | A good fit when… |
-| --- | --- | --- | --- |
-| **[DigitalOcean](https://docs.digitalocean.com/products/app-platform/)** | Apps and APIs from a Git repository or container image. | DigitalOcean Managed Databases can be connected to App Platform. | You want managed hosting for an application and its backend, with infrastructure services available from the same provider. |
-| **[Vercel](https://vercel.com/docs/deployments)** | Web projects and server-side functions. | Postgres integrations through the Vercel Marketplace. | Your main deliverable is a website or web app, and you want previews for changes before production. |
-| **[Render](https://render.com/docs/service-types)** | Web services, background workers, and scheduled jobs. | Render offers managed Postgres. | Your application has a web service plus work that runs in the background, such as processing a queue. |
-| **Synorex (planned)** | Custom workflows that run alongside your business operations. | A database for workflow records, with planned mapping to selected business modules. | Your goal is to change how work happens in an existing business process and let authorized staff or AI use the resulting data. |
+**✓** Offered natively or through a listed integration. **✗** Not included as a built-in capability of the compared hosting product; you can build it yourself or add another service. Synorex checkmarks describe the planned combined offering. Other providers may offer AI infrastructure and general automation tools; those are different from a built-in experience for querying business records.
 
-General-purpose hosting is a good choice for standalone apps. Synorex is being designed for a different starting point: the business process already exists, and your team wants to customize just one part of it. You can also keep an app on another host and integrate through APIs where supported.
+**The Synorex difference:** Start with a business system, not a blank application. Your team builds the part of the process that is unique to you. The platform is designed to connect that workflow to business events, shared records, and AI. For a standalone website or application, general-purpose hosting can be the better fit.
 
-Database references: [DigitalOcean](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/) · [Vercel](https://vercel.com/docs/postgres) · [Render](https://render.com/docs/postgresql).
+Provider references: [DigitalOcean App Platform](https://docs.digitalocean.com/products/app-platform/) and [databases](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/) · [Vercel deployments](https://vercel.com/docs/deployments) and [Postgres](https://vercel.com/docs/postgres) · [Render services](https://render.com/docs/service-types) and [Postgres](https://render.com/docs/postgresql).
 
 ## How the tools fit together
 
