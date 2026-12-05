@@ -52,17 +52,25 @@ You focus on **your workflow**. The platform is designed to provide the database
 | Benefit | Synorex (planned) | DigitalOcean | Vercel | Render |
 | --- | :---: | :---: | :---: | :---: |
 | Deploy your own code | ✓ | ✓ | ✓ | ✓ |
-| Use a managed database without maintaining database servers | ✓ | ✓ | ✓ (Marketplace) | ✓ |
-| Start with built-in business modules, such as Sales and Purchasing | ✓ | ✗ | ✗ | ✗ |
-| Start custom workflows from built-in business events, such as a new order | ✓ | ✗ | ✗ | ✗ |
-| Map custom records to fields in existing business modules | ✓ | ✗ | ✗ | ✗ |
-| Ask built-in AI about connected business records, within user permissions | ✓ | ✗ | ✗ | ✗ |
+| Connect a managed database | ✓ | ✓ | ✓ (Marketplace) | ✓ |
+| Start with ready-made business modules, such as Sales and Purchasing | ✓ | ✗ | ✗ | ✗ |
+| Customize one step of an existing business workflow instead of building the whole system | ✓ | ✗ | ✗ | ✗ |
+| Map data from your custom code to records in existing business modules | ✓ | ✗ | ✗ | ✗ |
+| Use built-in AI with mapped business data, within each user's permissions | ✓ | ✗ | ✗ | ✗ |
+| Apply existing business roles and record permissions to custom workflows | ✓ | ✗ | ✗ | ✗ |
+| Trace and recover a failed workflow from the business record it affected | ✓ | ✗ | ✗ | ✗ |
 
-**✓** Offered natively or through a listed integration. **✗** Not included as a built-in capability of the compared hosting product; you can build it yourself or add another service. Synorex checkmarks describe the planned combined offering. Other providers may offer AI infrastructure and general automation tools; those are different from a built-in experience for querying business records.
+**✓** Offered by the platform or through the listed integration. **✗** Not offered as a built-in business feature of the hosting product. You can still build it yourself or connect another service. Synorex checkmarks describe the planned combined offering, not current availability.
 
-**The Synorex difference:** Start with a business system, not a blank application. Your team builds the part of the process that is unique to you. The platform is designed to connect that workflow to business events, shared records, and AI. For a standalone website or application, general-purpose hosting can be the better fit.
+**The difference: start with the business system, not a blank app.** General-purpose hosting gives you a place to deploy an application you build. Synorex is designed to give you the business modules, records, and workflow framework first. You write only the rule or step that makes your process different.
 
-Provider references: [DigitalOcean App Platform](https://docs.digitalocean.com/products/app-platform/) and [databases](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/) · [Vercel deployments](https://vercel.com/docs/deployments) and [Postgres](https://vercel.com/docs/postgres) · [Render services](https://render.com/docs/service-types) and [Postgres](https://render.com/docs/postgresql).
+- **AI infrastructure:** Map selected fields once so Synorex AI can use approved data from connected modules without giving it unrestricted database access.
+- **Security:** Use your business roles and record permissions for the people and tools involved in the workflow.
+- **Recovery:** Trace a failure from the affected record to the specific run. The goal is to support safe retry or a manual handoff without repeating completed business actions.
+
+Other providers also offer infrastructure security, backup, rollback, or AI services. The distinction here is whether those capabilities are already connected to a business workflow and its records. A standalone app can still be a better fit for general-purpose hosting.
+
+Provider references: [DigitalOcean App Platform](https://docs.digitalocean.com/products/app-platform/), [databases](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/) and [backups](https://docs.digitalocean.com/support/how-do-i-back-up-my-app-on-app-platform/) · [Vercel deployments](https://vercel.com/docs/deployments), [Postgres](https://vercel.com/docs/postgres) and [rollback](https://vercel.com/docs/instant-rollback) · [Render services](https://render.com/docs/service-types), [Postgres](https://render.com/docs/postgresql) and [recovery](https://render.com/docs/postgresql-backups).
 
 ## How the tools fit together
 
