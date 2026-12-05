@@ -2,13 +2,15 @@
 
 **Run your business on Synorex. Build the workflows that make it yours.**
 
+![Planned Synorex architecture: MCP, CLI and SDK/API connect to one platform. A business event triggers a hosted extension, which writes the result back through the API.](./assets/synorex-extension-architecture.svg)
+
 Synorex is an enterprise operating platform. Use the platform for day-to-day operations, and build extensions for the workflows that make your business different. The goal is to keep business records and standard processes in Synorex while giving your team room to write and deploy its own logic.
 
 Synorex MCP is the planned AI entry point to that platform. It is designed to let an authorized assistant discover selected Synorex tools, work with your workspace, and help you build or operate extensions in plain language.
 
 > **Product preview.** This page describes the planned experience. This repository does not yet ship an MCP server, a public endpoint, or a deployable extension runtime. The examples below are illustrative.
 
-[What you could build](#what-you-could-build) · [How the tools fit together](#how-the-tools-fit-together) · [Roadmap](#roadmap)
+[What you could build](#what-you-could-build) · [Why deploy on Synorex?](#why-deploy-on-synorex) · [How the tools fit together](#how-the-tools-fit-together) · [Roadmap](#roadmap)
 
 ## Keep the platform. Customize the workflow.
 
@@ -34,6 +36,25 @@ Ask an AI assistant to identify the last failed step in a staging workflow befor
 > **Assistant:** The run stopped at reviewer selection. The staging branch has no reviewer configured. Here’s the run to inspect. I haven’t changed anything.
 
 This is the first experience we want to prove: find the right project, read its status, and explain what happened using the records the assistant can access.
+
+## Why deploy on Synorex?
+
+**If your code starts with a Synorex event and ends by updating a Synorex record, deploy it where that workflow already lives.**
+
+General-purpose hosting gives you a place to run software. The planned Synorex extension runtime is for software that needs to participate in your business operations. The goal is to connect a deployment to the workspace, permissions, events, and records it already depends on, so you spend less time wiring those pieces together.
+
+**Example:** An order triggers your custom approval rule. The extension evaluates it, writes the decision back to Synorex, and records the outcome. If the rule fails, the goal is to trace the run from the order that triggered it to the deployed version that handled it. Your team still works from the order, not from the hosting dashboard.
+
+| What matters | Synorex-hosted extension (planned) | External hosting with Synorex API access |
+| --- | --- | --- |
+| **Business events** | Attach a workflow to supported Synorex events in its workspace. | Connect a supported webhook or poll the API, and manage delivery and retries in your own stack. |
+| **Workspace permissions** | Design for workspace-scoped access and permissioned API write-back. | Configure and manage Synorex API credentials and permissions for your own service. |
+| **Business records** | Keep Synorex as the system of record and write decisions back where staff already work. | You can keep the same system of record, but own the integration and any data synchronization you add. |
+| **Troubleshooting** | Aim to link a business event, extension version, run, and outcome so a team can trace what happened. | Use your hosting provider’s logs and add the correlation between those logs and Synorex records. |
+| **Runtime flexibility** | Best fit for workflows that can run within the supported Synorex runtime and limits. | More control over languages, infrastructure, regions, and long-running or standalone workloads. |
+| **Best fit** | Approvals, routing, checks, and other rules tied closely to a Synorex workflow. | Independent products, specialized workloads, or integrations that already have a home in your stack. |
+
+You do not have to pick one home for everything. Keep an existing website or application where it is, integrate it through supported Synorex APIs, and host only the workflows that benefit from running close to Synorex. The hosted experience described here is a roadmap, not a hosting availability or performance claim.
 
 ## How the tools fit together
 
