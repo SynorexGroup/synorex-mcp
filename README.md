@@ -1,31 +1,27 @@
 # Synorex MCP
 
-**Start here to build with Synorex.**
+**Ask your AI assistant to work with Synorex, not just talk about it.**
 
-Synorex MCP is the planned Model Context Protocol server for connecting compatible AI assistants to Synorex. Its goal is to let a user authorize an assistant to work with Synorex projects and services from a conversation, without switching to a terminal.
+Synorex MCP is the planned connection between Synorex and AI assistants such as ChatGPT and Claude. It is also the starting point for Synorex developer tools. The idea: connect an authorized Synorex workspace, ask in plain language, and let your assistant use the Synorex tools you have permission to access.
 
-> **Status: Planning.** This repository contains documentation only. There is no public MCP endpoint, installation process, or live tool access yet.
+> **Product preview.** This README describes the vision. The MCP server, public endpoint, and client integrations are not available yet.
 
-## Choose how you want to work
+## What we want to make possible
 
-| If you want to… | Start with |
+- **Get an answer without opening another dashboard.** Ask, “Which projects can I access, and what’s the status of my latest deployment?”
+- **Go from a request to a proposed action.** Ask, “Prepare a deployment for staging and show me what would change.”
+- **Keep people in control.** Start with read-only access and design consequential changes around clear permissions and confirmation.
+
+These are examples of the intended experience, not live commands.
+
+## Find the right tool
+
+| I want to… | Start here |
 | --- | --- |
-| Connect an AI assistant to Synorex | **Synorex MCP** (this repository) |
-| Manage projects and run workflows from a terminal or CI | [Synorex CLI](https://github.com/SynorexGroup/synorex-cli) |
-| Integrate Synorex into an application | [Synorex SDK](https://github.com/SynorexGroup/synorex-sdk) |
+| Work with Synorex through an AI conversation | **Synorex MCP** |
+| Work from my terminal or CI pipeline | [Synorex CLI](https://github.com/SynorexGroup/synorex-cli) |
+| Build Synorex into my own application | [Synorex SDK](https://github.com/SynorexGroup/synorex-sdk) |
 
-CLI and SDK are separate tools for different workflows. Neither is required just to read this guide, and a future connection guide will state any actual setup requirements.
+MCP comes first, followed by CLI and SDK. All three are designed around the same Synorex platform, but each serves a different way of working. Watch this repository for connection guides and release updates as they become available.
 
-## What we're building first
-
-1. Define how a compatible AI client connects and how users authorize access.
-2. Start with read-only tools, such as listing accessible projects and checking project status.
-3. Add project changes and deployment workflows after permissions, confirmation, and activity logging are in place.
-
-When a preview is available, this README will include the supported clients, connection URL, authorization steps, and a first read-only example. Do not enter credentials or configure a guessed endpoint.
-
-## Development order
-
-**MCP → [CLI](https://github.com/SynorexGroup/synorex-cli) → [SDK](https://github.com/SynorexGroup/synorex-sdk)**
-
-Synorex · The Platform Behind Your Business.
+**Synorex** · The Platform Behind Your Business.
