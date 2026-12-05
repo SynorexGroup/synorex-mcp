@@ -2,7 +2,7 @@
 
 **Run your business on Synorex. Build the workflows that make it yours.**
 
-![Planned Synorex workflow: deploy your process, connect its data to business modules, and ask AI about the data you allow.](./assets/synorex-extension-architecture.svg)
+![Planned workflow: Deploy your workflow, link your business data, and ask AI.](./assets/synorex-extension-architecture.svg)
 
 Synorex is an enterprise operating platform. Use the platform for day-to-day operations, and build custom workflows for the parts that make your business different. The goal is to keep business records and standard processes in Synorex while giving your team room to write and deploy its own logic.
 
@@ -39,7 +39,7 @@ This is the first experience we want to prove: find the right project, read its 
 
 ## Why deploy on Synorex?
 
-**Other hosts run your code. Synorex is designed to connect your code to the business it serves.**
+**Choose Synorex when the code is part of a business process, not a separate product.**
 
 1. **Build and deploy your process.** Write only the logic that makes your workflow different, such as how your company approves orders or routes enquiries.
 2. **Store and link your data.** Keep workflow records in a database on Synorex, then map fields to the business modules you choose. For example, link a custom approval record to an existing sales order, so the team can see the status in Sales.
@@ -47,21 +47,20 @@ This is the first experience we want to prove: find the right project, read its 
 
 You focus on **your workflow**. The platform is designed to provide the database, module connections, and AI access around it.
 
-### Compare platforms
+### Compare deployment platforms
 
-**✓** Offered by the platform or through a documented integration. **✗** Not built in for the specific Synorex use case; you can still build the connection yourself using APIs. A checkmark does not mean the service is included in every plan. **All Synorex checkmarks describe the roadmap, not live availability.**
+Different platforms fit different applications. Here's how they compare on what they host, where the data lives, and what your team builds.
 
-| Capability | Synorex (planned) | DigitalOcean | Vercel | Render |
-| --- | :---: | :---: | :---: | :---: |
-| Deploy your own code | ✓ | ✓ | ✓ | ✓ |
-| Connect a managed database | ✓ | ✓ | ✓ Marketplace | ✓ |
-| Link your workflow fields to Synorex business modules within the same platform | ✓ | ✗ | ✗ | ✗ |
-| Automatically use supported Synorex business events in your workflow | ✓ | ✗ | ✗ | ✗ |
-| Let Synorex AI use permitted data from your connected business modules | ✓ | ✗ | ✗ | ✗ |
+| Platform | What you can deploy | Database options | A good fit when… |
+| --- | --- | --- | --- |
+| **[DigitalOcean](https://docs.digitalocean.com/products/app-platform/)** | Apps and APIs from a Git repository or container image. | DigitalOcean Managed Databases can be connected to App Platform. | You want managed hosting for an application and its backend, with infrastructure services available from the same provider. |
+| **[Vercel](https://vercel.com/docs/deployments)** | Web projects and server-side functions. | Postgres integrations through the Vercel Marketplace. | Your main deliverable is a website or web app, and you want previews for changes before production. |
+| **[Render](https://render.com/docs/service-types)** | Web services, background workers, and scheduled jobs. | Render offers managed Postgres. | Your application has a web service plus work that runs in the background, such as processing a queue. |
+| **Synorex (planned)** | Custom workflows that run alongside your business operations. | A database for workflow records, with planned mapping to selected business modules. | Your goal is to change how work happens in an existing business process and let authorized staff or AI use the resulting data. |
 
-**The difference is the business connection, not basic hosting.** DigitalOcean, Vercel, and Render are good options for hosting applications. The final three rows are about native integration with Synorex specifically, not whether those providers offer databases, automation, or AI. Keep a standalone website or app on the host that suits it. Use Synorex for the workflows you want connected to your existing records, modules, and AI.
+General-purpose hosting is a good choice for standalone apps. Synorex is being designed for a different starting point: the business process already exists, and your team wants to customize just one part of it. You can also keep an app on another host and integrate through APIs where supported.
 
-Provider references: [DigitalOcean App Platform and databases](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/) · [Vercel deployments](https://vercel.com/docs/deployments) and [Postgres integrations](https://vercel.com/docs/postgres) · [Render web services](https://render.com/docs/web-services) and [Postgres](https://render.com/docs/postgresql).
+Database references: [DigitalOcean](https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/) · [Vercel](https://vercel.com/docs/postgres) · [Render](https://render.com/docs/postgresql).
 
 ## How the tools fit together
 
